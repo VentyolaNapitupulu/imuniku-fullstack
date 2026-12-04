@@ -8,8 +8,22 @@ class ChildrenViewModel extends ChangeNotifier {
   ChildrenViewModel(this._repo);
 
   List<Child> children = [];
+  int? selectedId;
   bool loading = false;
   String? error;
+
+  /// The child currently shown across tabs (falls back to the first child).
+  Child? get selected {
+    for (final c in children) {
+      if (c.id == selectedId) return c;
+    }
+    return children.isEmpty ? null : children.first;
+  }
+
+  void select(int id) {
+    selectedId = id;
+    notifyListeners();
+  }
 
   Future<void> load() async {
     loading = true;
@@ -24,11 +38,13 @@ class ChildrenViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Returns an error message, or null on success.
+  /// Returns an error message, or null on success. The new child becomes selected.
   Future<String?> add(String name, DateTime birthDate, String gender) async {
     try {
-      await _repo.addChild(name.trim(), birthDate, gender);
+      final created = await _repo.addChild(name.trim(), birthDate, gender);
       await load();
+      selectedId = created.id;
+      notifyListeners();
       return null;
     } on ApiException catch (e) {
       return e.message;

@@ -5,6 +5,8 @@ import 'services/repository.dart';
 import 'viewmodels/auth_view_model.dart';
 import 'views/children_page.dart';
 import 'views/login_page.dart';
+import 'theme/app_theme.dart';
+import 'views/shell_page.dart'; 
 
 void main() => runApp(const ImuniKuApp());
 
