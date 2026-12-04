@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+appsettings.Development.json
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins*
